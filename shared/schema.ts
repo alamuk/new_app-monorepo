@@ -9,12 +9,12 @@ export const products = pgTable("products", {
   description: text("description").notNull(),
   price: decimal("price", { precision: 10, scale: 2 }).notNull(),
   category: text("category").notNull(),
-  images: jsonb("images").notNull().$type<string[]>(),
+  images: jsonb("images").notNull(),
   rating: decimal("rating", { precision: 2, scale: 1 }).notNull().default("0"),
   reviewCount: integer("review_count").notNull().default(0),
   stock: integer("stock").notNull().default(0),
-  features: jsonb("features").$type<string[]>(),
-  colors: jsonb("colors").$type<string[]>(),
+  features: jsonb("features"),
+  colors: jsonb("colors"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
@@ -24,20 +24,8 @@ export const orders = pgTable("orders", {
   customerEmail: text("customer_email").notNull(),
   customerName: text("customer_name").notNull(),
   customerPhone: text("customer_phone").notNull(),
-  shippingAddress: jsonb("shipping_address").notNull().$type<{
-    street: string;
-    apartment?: string;
-    city: string;
-    state: string;
-    zipCode: string;
-  }>(),
-  items: jsonb("items").notNull().$type<Array<{
-    productId: string;
-    productName: string;
-    quantity: number;
-    price: string;
-    image: string;
-  }>(),
+  shippingAddress: jsonb("shipping_address").notNull(),
+  items: jsonb("items").notNull(),
   subtotal: decimal("subtotal", { precision: 10, scale: 2 }).notNull(),
   tax: decimal("tax", { precision: 10, scale: 2 }).notNull(),
   total: decimal("total", { precision: 10, scale: 2 }).notNull(),
@@ -55,7 +43,7 @@ export const auditLogs = pgTable("audit_logs", {
   resource: text("resource").notNull(),
   status: text("status").notNull(),
   ipAddress: text("ip_address").notNull(),
-  details: jsonb("details").$type<Record<string, any>>(),
+  details: jsonb("details"),
 });
 
 export const insertProductSchema = createInsertSchema(products).omit({

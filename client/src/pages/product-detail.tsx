@@ -52,7 +52,7 @@ export default function ProductDetail() {
       id: product.id,
       name: product.name,
       price: product.price,
-      image: product.images[0],
+      image: (product.images as string[])[0],
       quantity,
     });
     toast({
@@ -70,14 +70,14 @@ export default function ProductDetail() {
             <div>
               <div className="aspect-square bg-secondary rounded-xl overflow-hidden mb-4">
                 <img
-                  src={product.images[selectedImage]}
+                  src={(product.images as string[])[selectedImage]}
                   alt={product.name}
                   className="w-full h-full object-cover"
                   data-testid="img-product-main"
                 />
               </div>
               <div className="grid grid-cols-4 gap-2">
-                {product.images.map((image, index) => (
+                {(product.images as string[]).map((image, index) => (
                   <div
                     key={index}
                     className={`aspect-square bg-secondary rounded-lg overflow-hidden cursor-pointer border-2 ${
@@ -123,11 +123,11 @@ export default function ProductDetail() {
               </p>
 
               {/* Features */}
-              {product.features && product.features.length > 0 && (
+              {product.features && (product.features as string[]).length > 0 && (
                 <div className="mb-6">
                   <h3 className="font-semibold mb-3">Key Features:</h3>
                   <ul className="space-y-2">
-                    {product.features.map((feature, index) => (
+                    {(product.features as string[]).map((feature, index) => (
                       <li key={index} className="flex items-center gap-2" data-testid={`text-feature-${index}`}>
                         <Check className="text-primary" size={18} />
                         <span className="text-sm">{feature}</span>
@@ -138,11 +138,11 @@ export default function ProductDetail() {
               )}
 
               {/* Colors */}
-              {product.colors && product.colors.length > 0 && (
+              {product.colors && (product.colors as string[]).length > 0 && (
                 <div className="mb-6">
                   <h3 className="font-semibold mb-3">Available Colors:</h3>
                   <div className="flex gap-2">
-                    {product.colors.map((color, index) => (
+                    {(product.colors as string[]).map((color, index) => (
                       <span key={index} className="px-3 py-1 bg-secondary rounded-full text-sm" data-testid={`text-color-${index}`}>
                         {color}
                       </span>

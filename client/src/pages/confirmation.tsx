@@ -36,13 +36,13 @@ export default function Confirmation() {
     );
   }
 
-  const orderDate = new Date(order.createdAt).toLocaleDateString("en-US", {
+  const orderDate = new Date(order.createdAt as Date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
 
-  const estimatedDelivery = new Date(order.createdAt);
+  const estimatedDelivery = new Date(order.createdAt as Date);
   estimatedDelivery.setDate(estimatedDelivery.getDate() + 7);
   const deliveryRange = `${estimatedDelivery.toLocaleDateString("en-US", { month: "long", day: "numeric" })}-${new Date(estimatedDelivery.getTime() + 2 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`;
 
@@ -82,7 +82,7 @@ export default function Confirmation() {
             <div className="border border-border rounded-lg p-6 mb-8 text-left">
               <h3 className="font-semibold mb-4">Order Items</h3>
               <div className="space-y-4">
-                {order.items.map((item, index) => (
+                {(order.items as Array<{productId: string; productName: string; quantity: number; price: string; image: string}>).map((item, index) => (
                   <div key={index} className="flex items-center gap-4" data-testid={`order-item-${index}`}>
                     <div className="w-16 h-16 bg-secondary rounded-lg overflow-hidden">
                       <img src={item.image} alt={item.productName} className="w-full h-full object-cover" />
@@ -110,7 +110,7 @@ export default function Confirmation() {
 
             <div className="mt-8 pt-8 border-t border-border">
               <p className="text-sm text-muted-foreground mb-4">
-                A confirmation email has been sent to {order.customerEmail} with order details and tracking information.
+                A confirmation email has been sent to {order.customerEmail as string} with order details and tracking information.
               </p>
               <Button variant="link" onClick={() => setLocation("/products")} data-testid="button-continue-shopping-footer">
                 Continue Shopping

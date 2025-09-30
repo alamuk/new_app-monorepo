@@ -4,13 +4,11 @@ import Stripe from "stripe";
 import { storage } from "./storage";
 import { insertOrderSchema, insertAuditLogSchema } from "@shared/schema";
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
-}
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2023-10-16",
-});
+const stripe = process.env.STRIPE_SECRET_KEY 
+  ? new Stripe(process.env.STRIPE_SECRET_KEY, {
+      apiVersion: "2024-11-20.acacia",
+    })
+  : null;
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Products
@@ -105,6 +103,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       if (!amount || amount <= 0) {
         return res.status(400).json({ message: "Invalid amount" });
+      }
+
+      if (!stripe) {
+        return res.status(503).json({ message: "Payment processing is not configured. Please add Stripe API keys." });
       }
 
       const paymentIntent = await stripe.paymentIntents.create({

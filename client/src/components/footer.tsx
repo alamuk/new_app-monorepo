@@ -35,7 +35,7 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold mb-4">Shop</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/products"><a className="hover:text-foreground transition-colors" data-testid="link-footer-products">All Products</a></Link></li>
+              <li><Link href="/products" className="hover:text-foreground transition-colors" data-testid="link-footer-products">All Products</Link></li>
               <li><a href="#" className="hover:text-foreground transition-colors">Electronics</a></li>
               <li><a href="#" className="hover:text-foreground transition-colors">Fashion</a></li>
               <li><a href="#" className="hover:text-foreground transition-colors">Home & Living</a></li>
